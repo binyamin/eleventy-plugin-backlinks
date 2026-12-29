@@ -10,6 +10,13 @@ export default function (options) {
 		const { notes } = collections;
 
 		const fileStem = page.filePathStem.replace(`/${options.folder}/`, '');
+		const shortStem = fileStem.split('/').pop();
+
+		// A short link to a nested note is safe only when its name is unique.
+		const hasUniqueShortStem =
+			notes.filter((note) =>
+				caselessCompare(note.filePathStem.split('/').pop(), shortStem),
+			).length === 1;
 
 		const backlinks = [];
 
@@ -30,7 +37,14 @@ export default function (options) {
 			);
 
 			// If the other note links here, return related info
-			if (outboundLinks.some((link) => caselessCompare(link, fileStem))) {
+			if (
+				outboundLinks.some(
+					(link) =>
+						caselessCompare(link, fileStem) ||
+						(hasUniqueShortStem &&
+							caselessCompare(link, shortStem)),
+				)
+			) {
 				backlinks.push(options.getData(otherNote));
 			}
 		}
