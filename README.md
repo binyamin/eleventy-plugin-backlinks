@@ -43,6 +43,11 @@ it contains an array, with the title (if set) and the url of each page.
 </ul>
 ```
 
+For a note in a subfolder, use a wiki link such as `[[nested/inside]]` or
+`[[inside]]` when the filename is unique across your notes. Exact paths
+still take precedence; if several nested notes share the same filename,
+use their folder paths to avoid ambiguous backlinks.
+
 ### Options
 
 - **folder** (`string`) - The name of a folder which contains your notes. The
